@@ -1,34 +1,31 @@
 import { vars } from 'nativewind';
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { useColorScheme, View } from 'react-native';
+import { createContext, useContext, type ReactNode } from 'react';
+import { View } from 'react-native';
 
 import { colors, cssVariables, type ColorScheme, type ColorToken } from './tokens';
 
-const themeVars = {
-  light: vars(cssVariables('light')),
-  dark: vars(cssVariables('dark')),
-};
+// The app is light-mode only. tokens.json keeps the dark values in case that changes later.
+const SCHEME: ColorScheme = 'light';
+const themeVars = vars(cssVariables(SCHEME));
 
 type ThemeValue = {
   scheme: ColorScheme;
-  /** Raw hex colours for the current scheme, e.g. `theme.colors['icon/primary']`. */
+  /** Raw hex colours, e.g. `theme.colors['icon/primary']`. */
   colors: Record<ColorToken, string>;
 };
 
-const ThemeContext = createContext<ThemeValue>({ scheme: 'light', colors: colors.light });
+const value: ThemeValue = { scheme: SCHEME, colors: colors[SCHEME] };
+const ThemeContext = createContext<ThemeValue>(value);
 
 /**
- * Follows the phone's light/dark setting and exposes the matching tokens:
+ * Exposes the colour tokens:
  * - to Tailwind classes (via CSS variables), e.g. `bg-surface`, `text-fg-secondary`
  * - to code, via `useTheme()`, for props that need a raw colour (icons, maps).
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const scheme: ColorScheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const value = useMemo(() => ({ scheme, colors: colors[scheme] }), [scheme]);
-
   return (
     <ThemeContext.Provider value={value}>
-      <View style={[{ flex: 1 }, themeVars[scheme]]}>{children}</View>
+      <View style={[{ flex: 1 }, themeVars]}>{children}</View>
     </ThemeContext.Provider>
   );
 }

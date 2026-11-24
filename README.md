@@ -35,7 +35,7 @@ src/
   theme/
     tokens.json     Design tokens (colours, spacing, radius, type) copied from Figma. Source of truth.
     tokens.ts       Typed access to the tokens in code.
-    theme-provider.tsx  Light/dark mode; exposes colours as CSS variables for NativeWind.
+    theme-provider.tsx  Applies the colour tokens (light mode only); exposes them as CSS variables for NativeWind.
   global.css        Tailwind entry file.
 tailwind.config.js  Maps tokens to Tailwind classes (e.g. bg-surface, text-fg-secondary, p-lg, rounded-md).
 ```
@@ -50,7 +50,7 @@ Use NativeWind (Tailwind) class names that come from the design tokens, for exam
 </View>
 ```
 
-Colour classes switch automatically between light and dark mode. If you change a colour or size in
+The app is light mode only (no dark mode for now). If you change a colour or size in
 Figma, update `src/theme/tokens.json` to match.
 
 ## Notes

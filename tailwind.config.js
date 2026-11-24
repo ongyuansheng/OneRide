@@ -1,8 +1,7 @@
 /**
  * Tailwind (NativeWind) config generated from src/theme/tokens.json.
  *
- * Colour classes resolve to CSS variables set by <ThemeProvider>, so they
- * switch automatically between light and dark mode.
+ * Colour classes resolve to CSS variables set by <ThemeProvider> (light mode only).
  *
  *   Figma token            Tailwind class examples
  *   bg/surface             bg-surface
@@ -62,6 +61,8 @@ const fontSize = Object.fromEntries(
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // 'media' (the default) crashes NativeWind on web. The app is light-only, so dark: classes are never used.
+  darkMode: 'class',
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   presets: [require('nativewind/preset')],
   theme: {
