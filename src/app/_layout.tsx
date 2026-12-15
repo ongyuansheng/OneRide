@@ -24,7 +24,7 @@ function AppStack() {
   return (
     <>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors['bg/canvas'] } }} />
-      <StatusBar style="auto" />
+      <StatusBar style="dark" />
     </>
   );
 }
